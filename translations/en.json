@@ -1,0 +1,41 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add airport METAR",
+        "description": "Enter a four-letter ICAO airport code, such as EHAM for Amsterdam Schiphol.",
+        "data": {
+          "icao": "ICAO airport code",
+          "scan_interval": "Update interval"
+        },
+        "data_description": {
+          "scan_interval": "How often to fetch the METAR (5–120 minutes). Most airports publish every 30 minutes."
+        }
+      }
+    },
+    "error": {
+      "invalid_icao": "Enter a valid four-character ICAO code.",
+      "cannot_connect": "Unable to retrieve a current METAR for this airport. Check the code or try again later."
+    },
+    "abort": {"already_configured": "This airport is already configured."}
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Airport METAR options",
+        "description": "Update interval and flight category notifications (VFR, MVFR, IFR, LIFR).",
+        "data": {
+          "scan_interval": "Update interval",
+          "notify_service": "Notify service (e.g. mobile_app_pixel_8)",
+          "notify_mode": "When to notify",
+          "persistent_notification": "Also show a notification in Home Assistant"
+        },
+        "data_description": {
+          "scan_interval": "How often to fetch the METAR (5–120 minutes). Most airports publish every 30 minutes.",
+          "notify_service": "Leave empty to not send phone notifications. Find yours under Developer tools → Actions → notify.*"
+        }
+      }
+    },
+    "error": {"unknown_service": "This notify service does not exist."}
+  }
+}

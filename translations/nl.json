@@ -1,0 +1,45 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Luchthaven-METAR toevoegen",
+        "description": "Voer een ICAO-code van vier tekens in, bijvoorbeeld EHAM voor Schiphol.",
+        "data": {
+          "icao": "ICAO-luchthavencode",
+          "scan_interval": "Update-interval"
+        },
+        "data_description": {
+          "scan_interval": "Hoe vaak de METAR wordt opgehaald (5–120 minuten). De meeste luchthavens publiceren elke 30 minuten."
+        }
+      }
+    },
+    "error": {
+      "invalid_icao": "Voer een geldige ICAO-code van vier tekens in.",
+      "cannot_connect": "Geen actuele METAR gevonden voor deze luchthaven. Controleer de code of probeer het later opnieuw."
+    },
+    "abort": {
+      "already_configured": "Deze luchthaven is al ingesteld."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opties luchthaven-METAR",
+        "description": "Update-interval en meldingen bij wijziging van de vliegcategorie (VFR, MVFR, IFR, LIFR).",
+        "data": {
+          "scan_interval": "Update-interval",
+          "notify_service": "Notify-service (bijv. mobile_app_pixel_8)",
+          "notify_mode": "Wanneer melden",
+          "persistent_notification": "Ook een melding in Home Assistant tonen"
+        },
+        "data_description": {
+          "scan_interval": "Hoe vaak de METAR wordt opgehaald (5–120 minuten). De meeste luchthavens publiceren elke 30 minuten.",
+          "notify_service": "Leeg laten voor geen telefoonmeldingen. Zie Ontwikkelaarshulpmiddelen → Acties → notify.*"
+        }
+      }
+    },
+    "error": {
+      "unknown_service": "Deze notify-service bestaat niet."
+    }
+  }
+}
